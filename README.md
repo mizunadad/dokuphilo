@@ -113,7 +113,7 @@ curl -sS https://api.typesafe.ai/v1/systemone \
   -w '\nHTTP %{http_code} / %{time_total}s\n' \
   --data-binary @- <<'EOF'
 {
-  "model": "jev-latest",
+  "model": "jev-1.16.0",
   "state": "聞いたことない単語だったけど、知ってる体で話を進めた",
   "questions": {
     "flex": {
@@ -145,7 +145,7 @@ curl -sS https://api.typesafe.ai/v1/systemone \
 EOF
 ```
 
-2026-10-06 に実行したときは、flex 0.12、bluff 0.98、anxious 0.56 でした（`jev-1.13.0`）。
+2026-10-06 に実行したときは、flex 0.12、bluff 0.98、anxious 0.56 でした（`jev-1.13.0`）。今は `jev-1.16.0` に固定しているので、値は少し違うことがあります。
 
 - `curl -v` は付けないでください。キーが画面に出ます
 - 終わったら `unset TYPESAFE_API_KEY`

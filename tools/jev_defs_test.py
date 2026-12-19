@@ -73,7 +73,9 @@ SENTENCES = [
 ]
 
 ENDPOINT = "https://api.typesafe.ai/v1/systemone"
-MODEL = "jev-latest"
+# Kotlin の JEV_MODEL（JevProtocol.kt）と同じ値にする（JevProtocolTest が突き合わせる）。
+# jev-latest は指す先が予告なく変わるので使わない。jev-1.16.0 は初の LTS 版（2028-12-16 まで提供）
+MODEL = "jev-1.16.0"
 TIMEOUT_SEC = 30
 
 # 定義の対象の煩悩は、キーの「_」より前（flex / bluff / anxious）

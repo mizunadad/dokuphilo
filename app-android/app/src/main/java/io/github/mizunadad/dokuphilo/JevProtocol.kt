@@ -16,7 +16,11 @@ import kotlinx.serialization.json.putJsonObject
 /** 送り先。通信してよいのはここだけ（ADR-027 決定7）。使うのは JevClient.kt だけ */
 const val JEV_ENDPOINT = "https://api.typesafe.ai/v1/systemone"
 
-const val JEV_MODEL = "jev-latest"
+/**
+ * 使うモデル。ここ1か所で決める。ref/jev_defs_test.py の MODEL と同じ値にする（JevProtocolTest が突き合わせる）。
+ * jev-latest は指す先が予告なく変わるので使わない。jev-1.16.0 は初の LTS 版（2028-12-16 まで提供）（ADR-029）。
+ */
+const val JEV_MODEL = "jev-1.16.0"
 
 /** Jev に尋ねる1件分の定義。型は noul（0.0〜1.0 の値が返る） */
 data class JevQuestion(

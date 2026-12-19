@@ -82,7 +82,7 @@ class JevProtocolTest {
         val root = Json.parseToJsonElement(buildJevRequestBody(state)).jsonObject
 
         assertEquals(setOf("model", "state", "questions"), root.keys)
-        assertEquals("jev-latest", root.string("model"))
+        assertEquals("jev-1.16.0", root.string("model"))
         assertEquals(state, root.string("state"))
 
         val questions = root.getValue("questions").jsonObject
@@ -118,7 +118,7 @@ class JevProtocolTest {
             val root = Json.parseToJsonElement(buildJevRequestBody(state)).jsonObject
             assertEquals(state, root.string("state"))
             // 文の中身で、ほかの項目が壊れないこと
-            assertEquals("jev-latest", root.string("model"))
+            assertEquals("jev-1.16.0", root.string("model"))
             assertEquals(setOf("flex", "bluff", "anxious"), root.getValue("questions").jsonObject.keys)
         }
     }
@@ -196,7 +196,7 @@ class JevProtocolTest {
     fun endpointAndModel_matchDefsTestScript() {
         val script = readUtf8(DEFS_TEST_PATH)
         assertEquals("https://api.typesafe.ai/v1/systemone", JEV_ENDPOINT)
-        assertEquals("jev-latest", JEV_MODEL)
+        assertEquals("jev-1.16.0", JEV_MODEL)
         assertTrue(script.contains("ENDPOINT = " + quoted(JEV_ENDPOINT)))
         assertTrue(script.contains("MODEL = " + quoted(JEV_MODEL)))
     }
@@ -214,7 +214,7 @@ class JevProtocolTest {
     ): String {
         val parts = listOf("flex" to flex, "bluff" to bluff, "anxious" to anxious)
             .mapNotNull { (key, value) -> value?.let { "\"$key\":$it" } }
-        return """{"model":"jev-latest","answers":{${parts.joinToString(",")}},"usage":{"input_tokens":120,"output_tokens":0}}"""
+        return """{"model":"jev-1.16.0","answers":{${parts.joinToString(",")}},"usage":{"input_tokens":120,"output_tokens":0}}"""
     }
 
     private fun assertValues(expected: Map<String, Double>, body: String) {
@@ -230,7 +230,7 @@ class JevProtocolTest {
     fun response_readsThreeNouls() {
         assertValues(
             mapOf("flex" to 0.03, "bluff" to 0.86, "anxious" to 0.53),
-            """{"model":"jev-latest","answers":{"flex":{"type":"noul","noul":0.03},"bluff":{"type":"noul","noul":0.86},"anxious":{"type":"noul","noul":0.53}},"usage":{"input_tokens":120,"output_tokens":0}}""",
+            """{"model":"jev-1.16.0","answers":{"flex":{"type":"noul","noul":0.03},"bluff":{"type":"noul","noul":0.86},"anxious":{"type":"noul","noul":0.53}},"usage":{"input_tokens":120,"output_tokens":0}}""",
         )
         assertValues(mapOf("flex" to 0.11, "bluff" to 0.22, "anxious" to 0.33), answers())
         // 応答の中の並びが違っても、結果は定義の順（flex・bluff・anxious）
@@ -329,7 +329,7 @@ class JevProtocolTest {
                 "null" to "null",
                 "[]" to "配列",
                 "0.8" to "数値だけ",
-                """{"model":"jev-latest"}""" to "answers なし",
+                """{"model":"jev-1.16.0"}""" to "answers なし",
                 """{"answers":null}""" to "answers が null",
                 """{"answers":[]}""" to "answers が配列",
                 """{"answers":{}}""" to "answers が空",
