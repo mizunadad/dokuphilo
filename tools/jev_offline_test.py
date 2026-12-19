@@ -27,7 +27,7 @@ import urllib.error
 import urllib.request
 
 ENDPOINT = "https://api.typesafe.ai/v1/systemone"
-MODEL = "jev-1.16.0"  # jev-latest は指す先が変わるので使わない
+MODEL = "jev-latest"
 TIMEOUT_SEC = 30
 THRESHOLD = 0.8  # EGOGUARD の CONFIG.NOUL_THRESHOLD と同じ
 BORDER = 0.05    # 閾値 ± この幅は「境界」として印を付ける（実行ごとに判定が揺れうる）
